@@ -1,0 +1,122 @@
+Bill of Materials — Roland MPU-401 ISA Interface Card Reproduction
+Generated: 2026-05-04
+PCB: roland_mpu401_isa.kicad_pcb  |  Rev 1.0
+
+================================================================================
+REF       QTY  VALUE         DESCRIPTION                        PACKAGE
+================================================================================
+IC12       1   74LS245N      Octal Bus Transceiver (3-state)    DIP-20
+IC14       1   74LS682N      8-bit Magnitude Comparator         DIP-20
+IC13       1   74LS08N       Quad 2-Input AND Gate              DIP-14
+IC11       1   74LS04N       Hex Inverter                       DIP-14
+SW1        1   —             6-position SPST DIP Switch         DIP, 2.54mm pitch
+R11        1   1kΩ           Carbon Film Resistor, 1/4W, 5%     Axial, P10.16mm
+C15        1   100nF         Ceramic Disc Capacitor, 50V        Disc, P5.00mm
+J1         1   —             DB-25 Female Connector (PCB mount) Right-angle, panel
+J2         1   —             8-bit ISA Edge Connector, 62-pin   Edge connector
+U1–U4      4   —             DIP-20 IC Sockets (for IC12/IC14)  DIP-20 socket
+U5–U6      2   —             DIP-14 IC Sockets (for IC13/IC11)  DIP-14 socket
+================================================================================
+
+SUPPLIER PART NUMBERS
+================================================================================
+COMPONENT         MOUSER P/N              DIGIKEY P/N             UNIT PRICE
+--------------------------------------------------------------------------------
+74LS245N          595-SN74LS245N          296-14643-5-ND          ~$0.65
+74LS682N          595-SN74LS682N          296-14652-5-ND          ~$1.20
+74LS08N           595-SN74LS08N           296-14630-5-ND          ~$0.55
+74LS04N           595-SN74LS04N           296-14621-5-ND          ~$0.50
+6-pos DIP Switch  706-431101609831        CKN6135-ND              ~$0.80
+1kΩ Resistor      71-CCF071K00JKE36       1.0KXBK-ND              ~$0.10
+100nF Capacitor   594-K104K15X7RF53H5     BC1148CT-ND             ~$0.15
+DB-25F PCB mount  617-182D25A19561        AE10148-ND              ~$2.50
+DIP-20 Socket x4  575-11044620            A120351-ND              ~$0.35 ea
+DIP-14 Socket x2  575-11044114            A120349-ND              ~$0.30 ea
+ISA 62-pin Edge   — (see note below)      — (see note below)      ~$3.00
+================================================================================
+
+ESTIMATED TOTAL BOM COST (excluding PCB fabrication): ~$12–15 USD
+
+================================================================================
+NOTES
+================================================================================
+
+1. ISA EDGE CONNECTOR
+   The 62-pin ISA card-edge connector is increasingly rare as a purchased part.
+   Best options:
+   a) Salvage from a dead ISA card (most reliable card-edge contact quality)
+   b) Order from: Sullins Connector Solutions SWR201-NRYN-D31-RA-BA (Mouser)
+   c) The PCB edge fingers can be plated directly — order with "ENIG" (gold)
+      finish from your fab house and specify "card edge connector" in the notes.
+      This is the recommended approach for a clean reproduction.
+
+2. IC SOCKETS
+   Highly recommended — the 74LS series ICs are 40+ years old in original
+   Roland units. Socketing allows easy replacement if an IC fails.
+
+3. IRQ DIP SWITCH MAPPING (SW1)
+   ┌────────┬──────────────┬──────────────────────────────────────────┐
+   │ SW1 #  │ IRQ Line     │ ISA Pin                                  │
+   ├────────┼──────────────┼──────────────────────────────────────────┤
+   │   1    │ IRQ2 / IRQ9  │ B4  ← DEFAULT (Roland factory default)  │
+   │   2    │ IRQ3         │ B25                                      │
+   │   3    │ IRQ4         │ B24                                      │
+   │   4    │ IRQ5         │ B23                                      │
+   │   5    │ IRQ6         │ B22                                      │
+   │   6    │ IRQ7         │ B21                                      │
+   └────────┴──────────────┴──────────────────────────────────────────┘
+   Only ONE switch should be ON at a time.
+   Default: SW1-1 ON, all others OFF → IRQ2 (cascaded as IRQ9 in AT systems)
+
+4. DB-25 CONNECTOR PINOUT (J1 → MPU-401)
+   ┌────────┬───────────────────────────────┐
+   │ Pin    │ Signal                        │
+   ├────────┼───────────────────────────────┤
+   │ 1      │ D0 (Data bit 0)               │
+   │ 2      │ D1                            │
+   │ 3      │ D2                            │
+   │ 4      │ D3                            │
+   │ 5      │ D4                            │
+   │ 6      │ D5                            │
+   │ 7      │ D6                            │
+   │ 8      │ D7                            │
+   │ 9      │ IORQ (I/O Request)            │
+   │ 10     │ RD  (Read strobe)             │
+   │ 11     │ RES (Reset)                   │
+   │ 12     │ +5V                           │
+   │ 13     │ +5V                           │
+   │ 14     │ D1 (return)                   │
+   │ 15     │ D3 (return)                   │
+   │ 16     │ D5 (return)                   │
+   │ 17     │ D7 (return)                   │
+   │ 18     │ A0                            │
+   │ 19     │ A1                            │
+   │ 22     │ WR  (Write strobe)            │
+   │ 23     │ DSR (Data Set Ready)          │
+   │ 24     │ +5V                           │
+   │ 25     │ GND                           │
+   └────────┴───────────────────────────────┘
+
+5. PCB FABRICATION RECOMMENDATIONS
+   Fab house:    JLCPCB, PCBWay, or OSHPark
+   Board size:   100mm × 185mm
+   Layers:       2
+   Thickness:    1.6mm
+   Copper:       1oz (35µm)
+   Surface:      ENIG (gold) — required for ISA card edge fingers
+   Solder mask:  Green (or any colour)
+   Silkscreen:   White
+   Quantity:     5 (typical minimum — ~$15–20 from JLCPCB with ENIG)
+
+6. ASSEMBLY ORDER (recommended)
+   1. Solder ISA edge connector or have card edge plated
+   2. Solder DB-25 connector J1
+   3. Solder IC sockets
+   4. Solder DIP switch SW1
+   5. Solder R11 and C15
+   6. Insert ICs into sockets last
+   7. Inspect all joints before powering
+
+================================================================================
+END OF BOM
+================================================================================
